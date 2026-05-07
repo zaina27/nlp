@@ -1,0 +1,180 @@
+# NLP Practical:
+# Text Cleaning, Lemmatization, Stop Word Removal,
+# Label Encoding, TF-IDF Representation, and Save Outputs
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if not installed
+!pip install nltk scikit-learn pandas
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+import pandas as pd
+import re
+import nltk
+
+from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
+from nltk.tokenize import word_tokenize
+
+from sklearn.preprocessing import LabelEncoder
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# -------------------------------------------------------
+# Step 3: Download NLTK Resources
+# -------------------------------------------------------
+
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+nltk.download('punkt_tab')
+
+
+# -------------------------------------------------------
+# Step 4: Sample Dataset
+# -------------------------------------------------------
+
+data = {
+    "Text": [
+        "I love Natural Language Processing!",
+        "Machine learning is very useful.",
+        "NLP includes text cleaning and preprocessing.",
+        "Deep learning models perform well."
+    ],
+    
+    "Category": [
+        "Positive",
+        "Positive",
+        "Neutral",
+        "Positive"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:\n")
+print(df)
+
+# -------------------------------------------------------
+# Step 5: Text Cleaning
+# -------------------------------------------------------
+
+print("\n\n1. Text Cleaning\n")
+
+def clean_text(text):
+    
+    # Convert to lowercase
+    text = text.lower()
+    
+    # Remove punctuation and special characters
+    text = re.sub(r'[^a-zA-Z\s]', '', text)
+    
+    # Remove extra spaces
+    text = re.sub(r'\s+', ' ', text).strip()
+    
+    return text
+
+df['Cleaned_Text'] = df['Text'].apply(clean_text)
+
+print(df['Cleaned_Text'])
+
+# -------------------------------------------------------
+# Step 6: Stop Word Removal
+# -------------------------------------------------------
+
+print("\n\n2. Stop Word Removal\n")
+
+stop_words = set(stopwords.words('english'))
+
+def remove_stopwords(text):
+    
+    words = word_tokenize(text)
+    
+    filtered_words = [word for word in words if word not in stop_words]
+    
+    return " ".join(filtered_words)
+
+df['Without_Stopwords'] = df['Cleaned_Text'].apply(remove_stopwords)
+
+print(df['Without_Stopwords'])
+
+# -------------------------------------------------------
+# Step 7: Lemmatization
+# -------------------------------------------------------
+
+print("\n\n3. Lemmatization\n")
+
+lemmatizer = WordNetLemmatizer()
+
+def lemmatize_text(text):
+    
+    words = word_tokenize(text)
+    
+    lemmas = [lemmatizer.lemmatize(word) for word in words]
+    
+    return " ".join(lemmas)
+
+df['Lemmatized_Text'] = df['Without_Stopwords'].apply(lemmatize_text)
+
+print(df['Lemmatized_Text'])
+
+# -------------------------------------------------------
+# Step 8: Label Encoding
+# -------------------------------------------------------
+
+print("\n\n4. Label Encoding\n")
+
+encoder = LabelEncoder()
+
+df['Encoded_Label'] = encoder.fit_transform(df['Category'])
+
+print(df[['Category', 'Encoded_Label']])
+
+# -------------------------------------------------------
+# Step 9: TF-IDF Representation
+# -------------------------------------------------------
+
+print("\n\n5. TF-IDF Representation\n")
+
+tfidf = TfidfVectorizer()
+
+X_tfidf = tfidf.fit_transform(df['Lemmatized_Text'])
+
+tfidf_df = pd.DataFrame(
+    X_tfidf.toarray(),
+    columns=tfidf.get_feature_names_out()
+)
+
+print(tfidf_df)
+
+# -------------------------------------------------------
+# Step 10: Save Outputs
+# -------------------------------------------------------
+
+print("\n\n6. Saving Outputs\n")
+
+# Save processed dataset
+df.to_csv("processed_text_data.csv", index=False)
+
+# Save TF-IDF matrix
+tfidf_df.to_csv("tfidf_output.csv", index=False)
+
+print("Processed dataset saved as: processed_text_data.csv")
+print("TF-IDF output saved as: tfidf_output.csv")
+
+# -------------------------------------------------------
+# Step 11: Final Dataset
+# -------------------------------------------------------
+
+print("\n\nFinal Processed Dataset:\n")
+
+print(df)
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

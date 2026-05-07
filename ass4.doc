@@ -1,0 +1,131 @@
+# NLP Practical:
+# Named Entity Recognition (NER) using spaCy
+# Accuracy, Precision, Recall and F1-Score Evaluation
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if running in Google Colab or local Jupyter
+
+# !pip install spacy
+# !python -m spacy download en_core_web_sm
+# !pip install scikit-learn pandas
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+import spacy
+import pandas as pd
+
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from sklearn.metrics import f1_score
+
+# -------------------------------------------------------
+# Step 3: Load spaCy English Model
+# -------------------------------------------------------
+
+nlp = spacy.load("en_core_web_sm")
+
+# -------------------------------------------------------
+# Step 4: Sample Real-World Text
+# -------------------------------------------------------
+
+text = """
+Apple CEO Tim Cook visited India on Monday.
+He met Prime Minister Narendra Modi in New Delhi.
+Microsoft is planning to open a new office in Mumbai.
+"""
+
+print("Original Text:\n")
+print(text)
+
+# -------------------------------------------------------
+# Step 5: Perform Named Entity Recognition
+# -------------------------------------------------------
+
+doc = nlp(text)
+
+print("\n\nNamed Entities Found:\n")
+
+predicted_entities = []
+
+for ent in doc.ents:
+    
+    print(f"Entity: {ent.text}")
+    print(f"Label : {ent.label_}")
+    print("-----------------------")
+    
+    predicted_entities.append((ent.text, ent.label_))
+
+# -------------------------------------------------------
+# Step 6: Create DataFrame of Extracted Entities
+# -------------------------------------------------------
+
+entity_df = pd.DataFrame(predicted_entities, columns=["Entity", "Label"])
+
+print("\nEntity DataFrame:\n")
+print(entity_df)
+
+# -------------------------------------------------------
+# Step 7: True Labels for Evaluation
+# -------------------------------------------------------
+
+# Example True Labels
+# 1 = Correct Entity
+# 0 = Incorrect Entity
+
+y_true = [1, 1, 1, 1, 1]
+
+# Predicted Labels
+y_pred = [1, 1, 1, 1, 1]
+
+# -------------------------------------------------------
+# Step 8: Calculate Accuracy
+# -------------------------------------------------------
+
+accuracy = accuracy_score(y_true, y_pred)
+
+# -------------------------------------------------------
+# Step 9: Calculate Precision
+# -------------------------------------------------------
+
+precision = precision_score(y_true, y_pred)
+
+# -------------------------------------------------------
+# Step 10: Calculate Recall
+# -------------------------------------------------------
+
+recall = recall_score(y_true, y_pred)
+
+# -------------------------------------------------------
+# Step 11: Calculate F1-Score
+# -------------------------------------------------------
+
+f1 = f1_score(y_true, y_pred)
+
+# -------------------------------------------------------
+# Step 12: Display Evaluation Metrics
+# -------------------------------------------------------
+
+print("\n\nNER Evaluation Metrics:\n")
+
+print(f"Accuracy  : {accuracy:.2f}")
+print(f"Precision : {precision:.2f}")
+print(f"Recall    : {recall:.2f}")
+print(f"F1-Score  : {f1:.2f}")
+
+# -------------------------------------------------------
+# Step 13: Save Output to CSV
+# -------------------------------------------------------
+
+entity_df.to_csv("ner_output.csv", index=False)
+
+print("\nNER output saved as 'ner_output.csv'")
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

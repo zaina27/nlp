@@ -1,0 +1,207 @@
+# NLP Practical:
+# Auto-Complete Algorithm using N-Gram Model
+# Using Bigram and Trigram Language Models
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if running in Google Colab or local Jupyter
+
+# !pip install nltk pandas
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+import nltk
+import random
+
+from nltk.tokenize import word_tokenize
+from nltk.util import ngrams
+from collections import defaultdict, Counter
+
+# -------------------------------------------------------
+# Step 3: Download Required Resources
+# -------------------------------------------------------
+
+nltk.download('punkt')
+
+# -------------------------------------------------------
+# Step 4: Training Text Corpus
+# -------------------------------------------------------
+
+text = """
+Natural language processing is a field of artificial intelligence.
+Natural language processing helps computers understand language.
+Machine learning is widely used in natural language processing.
+Artificial intelligence is transforming the world.
+Speech recognition uses language models.
+Translation systems use n gram models.
+"""
+
+print("Training Corpus:\n")
+print(text)
+
+# -------------------------------------------------------
+# Step 5: Text Preprocessing
+# -------------------------------------------------------
+
+# Convert text to lowercase
+text = text.lower()
+
+# Tokenize words
+tokens = word_tokenize(text)
+
+print("\nTokens:\n")
+print(tokens)
+
+# -------------------------------------------------------
+# Step 6: Create Bigram Model
+# -------------------------------------------------------
+
+print("\n\nCreating Bigram Model...\n")
+
+bigram_pairs = list(ngrams(tokens, 2))
+
+# Dictionary to store word predictions
+bigram_model = defaultdict(list)
+
+for w1, w2 in bigram_pairs:
+    bigram_model[w1].append(w2)
+
+# -------------------------------------------------------
+# Step 7: Convert Predictions to Frequency Counts
+# -------------------------------------------------------
+
+bigram_freq = {}
+
+for word, next_words in bigram_model.items():
+    bigram_freq[word] = Counter(next_words)
+
+# -------------------------------------------------------
+# Step 8: Auto-Complete Function (Bigram)
+# -------------------------------------------------------
+
+def autocomplete_bigram(word):
+    
+    word = word.lower()
+    
+    if word in bigram_freq:
+        
+        suggestions = bigram_freq[word].most_common(5)
+        
+        return suggestions
+    
+    else:
+        return "No suggestions found"
+
+# -------------------------------------------------------
+# Step 9: Test Bigram Auto-Complete
+# -------------------------------------------------------
+
+input_word = "language"
+
+print(f"Auto-Complete Suggestions for '{input_word}':\n")
+
+results = autocomplete_bigram(input_word)
+
+print(results)
+
+# -------------------------------------------------------
+# Step 10: Create Trigram Model
+# -------------------------------------------------------
+
+print("\n\nCreating Trigram Model...\n")
+
+trigram_pairs = list(ngrams(tokens, 3))
+
+trigram_model = defaultdict(list)
+
+for w1, w2, w3 in trigram_pairs:
+    trigram_model[(w1, w2)].append(w3)
+
+# -------------------------------------------------------
+# Step 11: Trigram Auto-Complete Function
+# -------------------------------------------------------
+
+def autocomplete_trigram(word1, word2):
+    
+    key = (word1.lower(), word2.lower())
+    
+    if key in trigram_model:
+        
+        suggestions = Counter(trigram_model[key]).most_common(5)
+        
+        return suggestions
+    
+    else:
+        return "No suggestions found"
+
+# -------------------------------------------------------
+# Step 12: Test Trigram Auto-Complete
+# -------------------------------------------------------
+
+word1 = "natural"
+word2 = "language"
+
+print(f"Trigram Suggestions for '{word1} {word2}':\n")
+
+tri_results = autocomplete_trigram(word1, word2)
+
+print(tri_results)
+
+# -------------------------------------------------------
+# Step 13: Interactive User Input
+# -------------------------------------------------------
+
+print("\n\nInteractive Auto-Complete\n")
+
+user_input = input("Enter one or two words: ").lower().split()
+
+if len(user_input) == 1:
+    
+    print("\nSuggestions:")
+    print(autocomplete_bigram(user_input[0]))
+
+elif len(user_input) == 2:
+    
+    print("\nSuggestions:")
+    print(autocomplete_trigram(user_input[0], user_input[1]))
+
+else:
+    print("Please enter one or two words only.")
+
+# -------------------------------------------------------
+# Step 14: Generate Sentence Automatically
+# -------------------------------------------------------
+
+print("\n\nAutomatic Sentence Generation\n")
+
+start_word = "natural"
+
+sentence = [start_word]
+
+current_word = start_word
+
+for i in range(10):
+    
+    if current_word in bigram_freq:
+        
+        next_word = bigram_freq[current_word].most_common(1)[0][0]
+        
+        sentence.append(next_word)
+        
+        current_word = next_word
+    
+    else:
+        break
+
+generated_sentence = " ".join(sentence)
+
+print("Generated Sentence:\n")
+print(generated_sentence)
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

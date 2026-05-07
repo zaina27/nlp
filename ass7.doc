@@ -1,0 +1,166 @@
+# NLP Practical:
+# Text Preprocessing and Analysis Application using NLTK
+# Tokenization, POS Tagging, and Basic NLP Tasks
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if running in Google Colab or local Jupyter
+
+# !pip install nltk pandas
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+import nltk
+import pandas as pd
+import string
+
+from nltk.tokenize import word_tokenize, sent_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
+from nltk import pos_tag
+from collections import Counter
+
+# -------------------------------------------------------
+# Step 3: Download Required NLTK Resources
+# -------------------------------------------------------
+
+nltk.download('punkt')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+# -------------------------------------------------------
+# Step 4: Input Text
+# -------------------------------------------------------
+
+text = """
+Natural Language Processing (NLP) is a field of Artificial Intelligence.
+It helps computers understand human language.
+Machine learning and deep learning are widely used in NLP.
+"""
+
+print("Original Text:\n")
+print(text)
+
+# -------------------------------------------------------
+# Step 5: Sentence Tokenization
+# -------------------------------------------------------
+
+print("\n\n1. Sentence Tokenization\n")
+
+sentences = sent_tokenize(text)
+
+for i, sentence in enumerate(sentences, 1):
+    print(f"Sentence {i}: {sentence}")
+
+# -------------------------------------------------------
+# Step 6: Word Tokenization
+# -------------------------------------------------------
+
+print("\n\n2. Word Tokenization\n")
+
+words = word_tokenize(text)
+
+print(words)
+
+# -------------------------------------------------------
+# Step 7: Convert to Lowercase
+# -------------------------------------------------------
+
+lower_words = [word.lower() for word in words]
+
+# -------------------------------------------------------
+# Step 8: Remove Punctuation
+# -------------------------------------------------------
+
+clean_words = [
+    word for word in lower_words
+    if word not in string.punctuation
+]
+
+# -------------------------------------------------------
+# Step 9: Remove Stop Words
+# -------------------------------------------------------
+
+print("\n\n3. Stop Word Removal\n")
+
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [
+    word for word in clean_words
+    if word not in stop_words
+]
+
+print(filtered_words)
+
+# -------------------------------------------------------
+# Step 10: Lemmatization
+# -------------------------------------------------------
+
+print("\n\n4. Lemmatization\n")
+
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = [
+    lemmatizer.lemmatize(word)
+    for word in filtered_words
+]
+
+print(lemmatized_words)
+
+# -------------------------------------------------------
+# Step 11: POS Tagging
+# -------------------------------------------------------
+
+print("\n\n5. POS Tagging\n")
+
+pos_tags = pos_tag(lemmatized_words)
+
+for word, tag in pos_tags:
+    print(f"{word} --> {tag}")
+
+# -------------------------------------------------------
+# Step 12: Word Frequency Analysis
+# -------------------------------------------------------
+
+print("\n\n6. Word Frequency Analysis\n")
+
+word_freq = Counter(lemmatized_words)
+
+for word, freq in word_freq.items():
+    print(f"{word} : {freq}")
+
+# -------------------------------------------------------
+# Step 13: Create DataFrame
+# -------------------------------------------------------
+
+df = pd.DataFrame(pos_tags, columns=["Word", "POS_Tag"])
+
+print("\nPOS Tagging DataFrame:\n")
+print(df)
+
+# -------------------------------------------------------
+# Step 14: Save Output Files
+# -------------------------------------------------------
+
+df.to_csv("pos_tagging_output.csv", index=False)
+
+print("\nOutput saved as 'pos_tagging_output.csv'")
+
+# -------------------------------------------------------
+# Step 15: Final Processed Text
+# -------------------------------------------------------
+
+final_text = " ".join(lemmatized_words)
+
+print("\n\nFinal Processed Text:\n")
+print(final_text)
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

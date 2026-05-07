@@ -1,0 +1,137 @@
+# NLP Practical: Bag of Words, TF-IDF, and Word2Vec using Python
+# Run this in Jupyter Notebook
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if libraries are not installed
+# !pip install nltk scikit-learn gensim
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+import nltk
+nltk.download('punkt')
+
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from gensim.models import Word2Vec
+from nltk.tokenize import word_tokenize
+
+# -------------------------------------------------------
+# Step 3: Sample Dataset
+# -------------------------------------------------------
+
+documents = [
+    "Natural language processing is fun",
+    "Machine learning is useful",
+    "Natural language processing and machine learning are related",
+    "I love learning NLP"
+]
+
+print("Original Documents:\n")
+
+for i, doc in enumerate(documents, 1):
+    print(f"Document {i}: {doc}")
+
+# -------------------------------------------------------
+# Step 4: Bag of Words - Count Occurrence
+# -------------------------------------------------------
+
+print("\n\n1. Bag of Words (Count Occurrence)\n")
+
+count_vectorizer = CountVectorizer()
+
+X_count = count_vectorizer.fit_transform(documents)
+
+print("Vocabulary:\n")
+print(count_vectorizer.get_feature_names_out())
+
+print("\nCount Matrix:\n")
+print(X_count.toarray())
+
+# -------------------------------------------------------
+# Step 5: Normalized Count Occurrence
+# -------------------------------------------------------
+
+print("\n\n2. Normalized Count Occurrence\n")
+
+# Normalize by dividing each value by total words in document
+
+count_matrix = X_count.toarray()
+
+normalized_matrix = []
+
+for row in count_matrix:
+    total = sum(row)
+    normalized_row = [round(value / total, 2) for value in row]
+    normalized_matrix.append(normalized_row)
+
+print("Normalized Count Matrix:\n")
+
+for row in normalized_matrix:
+    print(row)
+
+# -------------------------------------------------------
+# Step 6: TF-IDF
+# -------------------------------------------------------
+
+print("\n\n3. TF-IDF Representation\n")
+
+tfidf_vectorizer = TfidfVectorizer()
+
+X_tfidf = tfidf_vectorizer.fit_transform(documents)
+
+print("Vocabulary:\n")
+print(tfidf_vectorizer.get_feature_names_out())
+
+print("\nTF-IDF Matrix:\n")
+
+print(X_tfidf.toarray())
+
+# -------------------------------------------------------
+# Step 7: Word2Vec Embeddings
+# -------------------------------------------------------
+
+    print("\n\n4. Word2Vec Embeddings\n")
+
+    # Tokenize documents
+    tokenized_docs = [word_tokenize(doc.lower()) for doc in documents]
+
+    print("Tokenized Documents:\n")
+    print(tokenized_docs)
+
+    # Train Word2Vec model
+    model = Word2Vec(
+        sentences=tokenized_docs,
+        vector_size=50,
+        window=3,
+        min_count=1,
+        workers=4
+    )
+
+# -------------------------------------------------------
+# Step 8: Display Word Embeddings
+# -------------------------------------------------------
+
+word = "learning"
+
+print(f"\nWord Embedding for '{word}':\n")
+
+print(model.wv[word])
+
+# -------------------------------------------------------
+# Step 9: Find Similar Words
+# -------------------------------------------------------
+
+print("\nMost Similar Words to 'learning':\n")
+
+similar_words = model.wv.most_similar("learning")
+
+for w, score in similar_words:
+    print(f"{w} --> {score:.4f}")
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

@@ -1,0 +1,151 @@
+# NLP Practical: Tokenization, Stemming, and Lemmatization using NLTK
+# Run this in Jupyter Notebook
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment below line if nltk is not installed
+# !pip install nltk
+
+import nltk
+
+# Download required NLTK datasets
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+# -------------------------------------------------------
+# Step 2: Import Required Modules
+# -------------------------------------------------------
+
+from nltk.tokenize import (
+    word_tokenize,
+    sent_tokenize,
+    TreebankWordTokenizer,
+    TweetTokenizer,
+    MWETokenizer,
+    wordpunct_tokenize
+)
+
+from nltk.stem import PorterStemmer, SnowballStemmer
+from nltk.stem import WordNetLemmatizer
+
+# -------------------------------------------------------
+# Step 3: Input Text
+# -------------------------------------------------------
+
+text = "Hello everyone! NLP is amazing. I am learning tokenization, stemming, and lemmatization :) #NLP"
+
+print("Original Text:\n")
+print(text)
+
+# -------------------------------------------------------
+# Step 4: Whitespace Tokenization
+# -------------------------------------------------------
+
+print("\n\n1. Whitespace Tokenization:\n")
+
+whitespace_tokens = text.split()
+
+print(whitespace_tokens)
+
+# -------------------------------------------------------
+# Step 5: Punctuation-based Tokenization
+# -------------------------------------------------------
+
+print("\n\n2. Punctuation-based Tokenization:\n")
+
+punct_tokens = wordpunct_tokenize(text)
+
+print(punct_tokens)
+
+# -------------------------------------------------------
+# Step 6: Treebank Tokenization
+# -------------------------------------------------------
+
+print("\n\n3. Treebank Tokenization:\n")
+
+treebank = TreebankWordTokenizer()
+
+treebank_tokens = treebank.tokenize(text)
+
+print(treebank_tokens)
+
+# -------------------------------------------------------
+# Step 7: Tweet Tokenization
+# -------------------------------------------------------
+
+print("\n\n4. Tweet Tokenization:\n")
+
+tweet_tokenizer = TweetTokenizer()
+
+tweet_tokens = tweet_tokenizer.tokenize(text)
+
+print(tweet_tokens)
+
+# -------------------------------------------------------
+# Step 8: MWE (Multi-Word Expression) Tokenization
+# -------------------------------------------------------
+
+print("\n\n5. MWE Tokenization:\n")
+
+mwe_tokenizer = MWETokenizer([('New', 'York'), ('machine', 'learning')], separator='_')
+
+mwe_text = "I live in New York and I love machine learning."
+
+mwe_tokens = mwe_tokenizer.tokenize(mwe_text.split())
+
+print("Input Sentence:")
+print(mwe_text)
+
+print("\nMWE Tokens:")
+print(mwe_tokens)
+
+# -------------------------------------------------------
+# Step 9: Porter Stemmer
+# -------------------------------------------------------
+
+print("\n\n6. Porter Stemming:\n")
+
+porter = PorterStemmer()
+
+words = ["running", "jumps", "easily", "studies", "playing"]
+
+porter_stems = [porter.stem(word) for word in words]
+
+for word, stem in zip(words, porter_stems):
+    print(f"{word} --> {stem}")
+
+# -------------------------------------------------------
+# Step 10: Snowball Stemmer
+# -------------------------------------------------------
+
+print("\n\n7. Snowball Stemming:\n")
+
+snowball = SnowballStemmer("english")
+
+snowball_stems = [snowball.stem(word) for word in words]
+
+for word, stem in zip(words, snowball_stems):
+    print(f"{word} --> {stem}")
+
+# -------------------------------------------------------
+# Step 11: Lemmatization
+# -------------------------------------------------------
+
+print("\n\n8. Lemmatization:\n")
+
+lemmatizer = WordNetLemmatizer()
+
+lemma_words = ["running", "better", "studies", "wolves", "playing"]
+
+lemmatized = [lemmatizer.lemmatize(word) for word in lemma_words]
+
+for word, lemma in zip(lemma_words, lemmatized):
+    print(f"{word} --> {lemma}")
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

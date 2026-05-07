@@ -1,0 +1,137 @@
+# NLP Practical:
+# WordNet Semantic Relationships using NLTK
+# Synonymy, Antonymy, and Hypernymy
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if running in Google Colab or local Jupyter
+
+# !pip install nltk
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+import nltk
+from nltk.corpus import wordnet as wn
+
+# -------------------------------------------------------
+# Step 3: Download WordNet Resources
+# -------------------------------------------------------
+
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+# -------------------------------------------------------
+# Step 4: Input Word
+# -------------------------------------------------------
+
+word = "happy"
+
+print("Input Word:", word)
+
+# -------------------------------------------------------
+# Step 5: Get Synsets
+# -------------------------------------------------------
+
+synsets = wn.synsets(word)
+
+print("\nSynsets:\n")
+
+for syn in synsets:
+    print(syn)
+
+# -------------------------------------------------------
+# Step 6: Find Synonyms
+# -------------------------------------------------------
+
+print("\n\n1. Synonyms:\n")
+
+synonyms = set()
+
+for syn in synsets:
+    
+    for lemma in syn.lemmas():
+        synonyms.add(lemma.name())
+
+print(synonyms)
+
+# -------------------------------------------------------
+# Step 7: Find Antonyms
+# -------------------------------------------------------
+
+print("\n\n2. Antonyms:\n")
+
+antonyms = set()
+
+for syn in synsets:
+    
+    for lemma in syn.lemmas():
+        
+        if lemma.antonyms():
+            antonyms.add(lemma.antonyms()[0].name())
+
+print(antonyms)
+
+# -------------------------------------------------------
+# Step 8: Find Hypernyms
+# -------------------------------------------------------
+
+print("\n\n3. Hypernyms:\n")
+
+hypernyms = set()
+
+for syn in synsets:
+    
+    for hyper in syn.hypernyms():
+        hypernyms.add(hyper.name())
+
+print(hypernyms)
+
+# -------------------------------------------------------
+# Step 9: Display Detailed Information
+# -------------------------------------------------------
+
+print("\n\nDetailed Semantic Relationships:\n")
+
+for syn in synsets:
+    
+    print("Synset:", syn.name())
+    print("Definition:", syn.definition())
+    
+    print("Synonyms:")
+    for lemma in syn.lemmas():
+        print(" -", lemma.name())
+    
+    print("Hypernyms:")
+    for hyper in syn.hypernyms():
+        print(" -", hyper.name())
+    
+    print("-----------------------------")
+
+# -------------------------------------------------------
+# Step 10: Save Output to File
+# -------------------------------------------------------
+
+with open("wordnet_output.txt", "w") as file:
+    
+    file.write("WORDNET SEMANTIC RELATIONSHIPS\n\n")
+    
+    file.write(f"Input Word: {word}\n\n")
+    
+    file.write("Synonyms:\n")
+    file.write(str(synonyms))
+    
+    file.write("\n\nAntonyms:\n")
+    file.write(str(antonyms))
+    
+    file.write("\n\nHypernyms:\n")
+    file.write(str(hypernyms))
+
+print("\nOutput saved as 'wordnet_output.txt'")
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------

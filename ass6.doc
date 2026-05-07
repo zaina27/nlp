@@ -1,0 +1,94 @@
+# NLP Practical:
+# Machine Translation System
+# English to Hindi Translation using Google Translator
+
+# -------------------------------------------------------
+# Step 1: Install Required Libraries
+# -------------------------------------------------------
+
+# Uncomment if running in Google Colab or local Jupyter
+
+# !pip install deep-translator pandas
+
+# -------------------------------------------------------
+# Step 2: Import Libraries
+# -------------------------------------------------------
+
+from deep_translator import GoogleTranslator
+import pandas as pd
+
+# -------------------------------------------------------
+# Step 3: Input English Sentences
+# -------------------------------------------------------
+
+english_sentences = [
+    "India is a beautiful country.",
+    "Artificial Intelligence is transforming the world.",
+    "Natural Language Processing is an important field of AI.",
+    "Welcome to Pune city.",
+    "Education is the key to success."
+]
+
+print("English Sentences:\n")
+
+for sentence in english_sentences:
+    print(sentence)
+
+# -------------------------------------------------------
+# Step 4: Translate English to Hindi
+# -------------------------------------------------------
+
+print("\n\nTranslated Hindi Sentences:\n")
+
+translated_sentences = []
+
+for sentence in english_sentences:
+    
+    translated = GoogleTranslator(
+        source='en',
+        target='hi'
+    ).translate(sentence)
+    
+    translated_sentences.append(translated)
+    
+    print("English :", sentence)
+    print("Hindi   :", translated)
+    print("--------------------------------")
+
+# -------------------------------------------------------
+# Step 5: Create DataFrame
+# -------------------------------------------------------
+
+df = pd.DataFrame({
+    "English_Text": english_sentences,
+    "Hindi_Translation": translated_sentences
+})
+
+print("\nTranslation DataFrame:\n")
+print(df)
+
+# -------------------------------------------------------
+# Step 6: Save Output
+# -------------------------------------------------------
+
+df.to_csv("machine_translation_output.csv", index=False)
+
+print("\nOutput saved as 'machine_translation_output.csv'")
+
+# -------------------------------------------------------
+# Step 7: Translate Custom User Input
+# -------------------------------------------------------
+
+custom_text = input("\nEnter English sentence to translate: ")
+
+custom_translation = GoogleTranslator(
+    source='en',
+    target='hi'
+).translate(custom_text)
+
+print("\nTranslated Hindi Text:")
+print(custom_translation)
+
+# -------------------------------------------------------
+# End of Practical
+# -------------------------------------------------------
